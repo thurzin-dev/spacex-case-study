@@ -1,5 +1,7 @@
 # SpaceX — Estudo de Caso (Administração)
 
+🌐 **Site no ar:** https://thurzin-dev.github.io/spacex-case-study/
+
 Site de apresentação single-page, tema espacial cinematográfico, sobre a SpaceX.
 Feito com **React + Vite + TailwindCSS**, **framer-motion** e um globo 3D interativo
 com **@react-three/fiber / three.js**. Funciona também como **deck de slides**.
