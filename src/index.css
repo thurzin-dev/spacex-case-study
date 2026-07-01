@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-900: #05070f;
+  --bg-800: #0a0e1a;
+  --blue: #4f9cf9;
+  --cyan: #22d3ee;
+  --amber: #fb923c;
+  --violet: #a78bfa;
+  --green: #34d399;
+  --red: #f87171;
+  --ink: #edf1fb;
+  --muted: #9da9c6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Modo apresentação: encaixe suave por seção sem prender seções longas */
+  scroll-snap-type: y proximity;
+  background: var(--bg-900);
+}
+
+/* Esconde o cursor nativo apenas quando o cursor custom está ativo (fine pointer). */
+html.cursor-hidden,
+html.cursor-hidden * {
+  cursor: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 800px at 70% -10%, rgba(79, 156, 249, 0.10), transparent 60%),
+    radial-gradient(1000px 700px at 10% 110%, rgba(167, 139, 250, 0.10), transparent 60%),
+    linear-gradient(180deg, var(--bg-900) 0%, var(--bg-800) 100%);
+  color: var(--ink);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Orbitron', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Utilitários de vidro / brilho ---------- */
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 10px 40px -12px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
+
+.text-glow {
+  text-shadow: 0 0 24px rgba(79, 156, 249, 0.55), 0 0 60px rgba(79, 156, 249, 0.25);
+}
+.text-glow-cyan {
+  text-shadow: 0 0 22px rgba(34, 211, 238, 0.55), 0 0 50px rgba(34, 211, 238, 0.25);
+}
+
+/* Pulso de brilho pontual usado após count-ups */
+@keyframes glow-pop {
+  0% { text-shadow: 0 0 0 rgba(79, 156, 249, 0); }
+  40% { text-shadow: 0 0 30px rgba(79, 156, 249, 0.9), 0 0 70px rgba(79, 156, 249, 0.5); }
+  100% { text-shadow: 0 0 20px rgba(79, 156, 249, 0.4); }
+}
+.glow-pop {
+  animation: glow-pop 1.1s ease-out forwards;
+}
+
+/* Estrelas cadentes */
+@keyframes shoot {
+  0% { transform: translate3d(0, 0, 0) rotate(18deg); opacity: 0; }
+  8% { opacity: 1; }
+  60% { opacity: 1; }
+  100% { transform: translate3d(-620px, 380px, 0) rotate(18deg); opacity: 0; }
+}
+
+/* Barra de rolagem custom */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #05070f; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4f9cf9, #a78bfa);
+  border-radius: 8px;
+  border: 2px solid #05070f;
+}
+
+/* Seções ocupam a tela toda no modo apresentação */
+.snap-section {
+  scroll-snap-align: start;
+}
+
+/* Foco acessível */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
